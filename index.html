@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MooTech — Автоматизированное доение коров и умная ферма</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-badge">🐄</span>
+        <span>MooTech</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#simulator" data-i18n="nav_sim">Симулятор доения</a>
+        <a href="#process" data-i18n="nav_proc">Как работает</a>
+        <a href="#equipment" data-i18n="nav_eq">Оборудование</a>
+        <a href="#roi" data-i18n="nav_roi">Калькулятор</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button">RU / KG</button>
+        <button class="btn btn-primary btn-sm" id="openModalBtn" type="button" data-i18n="cta_demo">
+          Заявка на демо
+        </button>
+        <button class="burger" id="burgerBtn" type="button" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Главный экран -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill" data-i18n="hero_pill">⚡ Автоматизация молочных ферм 24/7</div>
+          <h1 data-i18n="hero_title">Умное автоматизированное доение коров без ручного труда</h1>
+          <p class="lead" data-i18n="hero_desc">
+            Роботизированные доильные боксы, 3D-сканирование вымени, контроль качества молока в реальном времени и датчики здоровья стада в единой системе MooTech.
+          </p>
+          <div class="hero-cta">
+            <a href="#simulator" class="btn btn-primary" data-i18n="hero_btn1">▶ Запустить симулятор</a>
+            <a href="#roi" class="btn btn-secondary" data-i18n="hero_btn2">Рассчитать выгоду</a>
+          </div>
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-val">+18%</div>
+              <div class="stat-label" data-i18n="stat1">Средний рост надоев</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">-45%</div>
+              <div class="stat-label" data-i18n="stat2">Затраты на персонал</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">24/7</div>
+              <div class="stat-label" data-i18n="stat3">Контроль мастита и качества</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-panel-top">
+            <strong>Ферма «Ала-Тоо Молоко»</strong>
+            <span class="live-badge"><span class="live-dot"></span> ONLINE</span>
+          </div>
+          <p style="font-size: 0.9rem; color: #cbd5e1;">
+            Танк-охладитель №1 готов к приёму. Все 3 робота в штатном режиме.
+          </p>
+          <div class="mini-metrics">
+            <div class="mini-box">
+              <span>Надой за сегодня</span>
+              <strong id="heroMilkVal">1 840 л</strong>
+            </div>
+            <div class="mini-box">
+              <span>Температура молока</span>
+              <strong id="heroTempVal">3.8 °C</strong>
+            </div>
+            <div class="mini-box">
+              <span>Средний жир / белок</span>
+              <strong id="heroFatVal">3.9% / 3.3%</strong>
+            </div>
+            <div class="mini-box">
+              <span>Активных боксов</span>
+              <strong>3 / 3</strong>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width: 100%;" id="quickLabBtn" type="button">
+            🧪 Обновить экспресс-анализ молока
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Интерактивный симулятор -->
+    <section id="simulator">
+      <div class="container">
+        <div class="section-head">
+          <h2>Симулятор автоматического доения</h2>
+          <p>Выберите бокс и корову, затем нажимайте кнопки управления, чтобы увидеть работу цикла доения и уведомлений фермы.</p>
+        </div>
+
+        <div class="sim-grid">
+          <div class="card">
+            <div class="tabs-bar" id="bayTabs">
+              <button class="tab-btn active" data-bay="1" type="button">Бокс №1 (Робот A)</button>
+              <button class="tab-btn" data-bay="2" type="button">Бокс №2 (Робот B)</button>
+              <button class="tab-btn" data-bay="3" type="button">Бокс №3 (Робот C)</button>
+            </div>
+
+            <div class="cow-selector" id="cowSelector">
+              <button class="cow-chip active" data-cow="№104 — Зорька" data-target="14.5" type="button">
+                <strong>🐄 №104 — Зорька</strong>
+                <small>Удой ~14.5 л • Норма</small>
+              </button>
+              <button class="cow-chip" data-cow="№218 — Ласточка" data-target="16.2" type="button">
+                <strong>🐄 №218 — Ласточка</strong>
+                <small>Удой ~16.2 л • Норма</small>
+              </button>
+              <button class="cow-chip" data-cow="№309 — Буренка" data-target="11.8" type="button">
+                <strong>🐄 №309 — Буренка</strong>
+                <small>Удой ~11.8 л • Контроль</small>
+              </button>
+            </div>
+
+            <div class="stage-banner">
+              <div class="stage-title" id="simStageText">Этап: Ожидание запуска цикла</div>
+              <div style="font-size: 0.88rem; color: var(--muted);" id="simDescText">
+                Корова зафиксирована в боксе. Нажмите «Запустить доение» для старта 3D-сканирования и доения.
+              </div>
+              <div class="progress-wrap">
+                <div class="progress-bar" id="simProgress"></div>
+              </div>
+            </div>
+
+            <div class="sim-readouts">
+              <div class="readout">
+                <span>Надоено</span>
+                <strong id="simYield">0.0 л</strong>
+              </div>
+              <div class="readout">
+                <span>Поток молока</span>
+                <strong id="simFlow">0.0 л/мин</strong>
+              </div>
+              <div class="readout">
+                <span>Проводимость</span>
+                <strong id="simCond">5.1 мСм/см</strong>
+              </div>
+              <div class="readout">
+                <span>Статус</span>
+                <strong id="simStatus">Готов</strong>
+              </div>
+            </div>
+
+            <div class="sim-controls">
+              <button class="btn btn-primary" id="startMilkingBtn" type="button">▶ Запустить доение</button>
+              <button class="btn btn-secondary" id="pauseMilkingBtn" type="button" disabled>⏸ Пауза</button>
+              <button class="btn btn-warn" id="washBtn" type="button">🚿 Промывка CIP</button>
+              <button class="btn btn-secondary" id="resetSimBtn" type="button">↺ Сброс</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Уведомления системы MooTech</h3>
+            <p style="font-size: 0.88rem; color: var(--muted); margin-top: 4px;">
+              Автоматические оповещения о здоровье стада и работе доильных модулей.
+            </p>
+            <div class="alerts-list" id="alertsList">
+              <div class="alert-item warn" data-alert="1">
+                <span><strong>№309 Буренка:</strong> лёгкое повышение проводимости в четверти Q2.</span>
+                <button class="btn btn-secondary btn-sm ack-btn" type="button">Принять</button>
+              </div>
+              <div class="alert-item" data-alert="2">
+                <span><strong>Бокс №2:</strong> завершена плановая дезинфекция стаканов.</span>
+                <button class="btn btn-secondary btn-sm ack-btn" type="button">Принять</button>
+              </div>
+              <div class="alert-item" data-alert="3">
+                <span><strong>Танк №1:</strong> охлаждение стабильно на уровне 3.8 °C.</span>
+                <button class="btn btn-secondary btn-sm ack-btn" type="button">Принять</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Этапы технологии -->
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <h2>Как работает цикл доения</h2>
+          <p>Нажмите на любой этап, чтобы посмотреть технические детали работы системы.</p>
+        </div>
+
+        <div class="steps-grid" id="stepsGrid">
+          <button class="step-card active" data-step="0" type="button">
+            <span class="step-num">ШАГ 01</span>
+            <h3>Распознавание и вход</h3>
+            <p style="font-size: 0.86rem; color: var(--muted); margin-top: 4px;">RFID-метка и выдача корма.</p>
+          </button>
+          <button class="step-card" data-step="1" type="button">
+            <span class="step-num">ШАГ 02</span>
+            <h3>3D-сканирование и мойка</h3>
+            <p style="font-size: 0.86rem; color: var(--muted); margin-top: 4px;">Лазер находит соски и очищает их.</p>
+          </button>
+          <button class="step-card" data-step="2" type="button">
+            <span class="step-num">ШАГ 03</span>
+            <h3>Почетвертное доение</h3>
+            <p style="font-size: 0.86rem; color: var(--muted); margin-top: 4px;">Отдельное снятие стаканов по потоку.</p>
+          </button>
+          <button class="step-card" data-step="3" type="button">
+            <span class="step-num">ШАГ 04</span>
+            <h3>Анализ и обработка</h3>
+            <p style="font-size: 0.86rem; color: var(--muted); margin-top: 4px;">Спрей-обработка и запись в базу.</p>
+          </button>
+        </div>
+
+        <div class="card" id="stepDetailBox">
+          <strong>Шаг 1 — Распознавание и вход:</strong> при входе в бокс считывается RFID-бирка или ошейник, система сверяет интервал последнего доения и дозирует корм для спокойного входа.
+        </div>
+      </div>
+    </section>
+
+    <!-- Каталог и конструктор комплекта -->
+    <section id="equipment">
+      <div class="container">
+        <div class="section-head">
+          <h2>Оборудование и конструктор комплекта</h2>
+          <p>Добавляйте модули в комплект, чтобы собрать конфигурацию под вашу ферму.</p>
+        </div>
+
+        <div class="shop-grid">
+          <div class="products-grid">
+            <div class="prod-card">
+              <div>
+                <h3>Доильный робот MooBot X1</h3>
+                <p style="font-size: 0.86rem; color: var(--muted); margin-top: 6px;">
+                  Обслуживает до 65 коров в сутки, 3D-камера, автоматическая мойка и сепарация молока.
+                </p>
+              </div>
+              <div>
+                <div class="prod-price">$48 000</div>
+                <button class="btn btn-primary btn-sm add-prod-btn" style="margin-top: 8px; width: 100%;"
+                  data-id="robot" data-name="Доильный робот MooBot X1" data-price="48000" type="button">
+                  + Добавить в комплект
+                </button>
+              </div>
+            </div>
+
+            <div class="prod-card">
+              <div>
+                <h3>Умный ошейник MooSense</h3>
+                <p style="font-size: 0.86rem; color: var(--muted); margin-top: 6px;">
+                  Активность, жвачка, охота и раннее выявление стресса. Батарея до 5 лет, LoRaWAN.
+                </p>
+              </div>
+              <div>
+                <div class="prod-price">$85</div>
+                <button class="btn btn-primary btn-sm add-prod-btn" style="margin-top: 8px; width: 100%;"
+                  data-id="collar" data-name="Умный ошейник MooSense" data-price="85" type="button">
+                  + Добавить в комплект
+                </button>
+              </div>
+            </div>
+
+            <div class="prod-card">
+              <div>
+                <h3>Поточный анализатор молока</h3>
+                <p style="font-size: 0.86rem; color: var(--muted); margin-top: 6px;">
+                  Онлайн-оценка жира, белка, соматических клеток и электропроводности на каждой дойке.
+                </p>
+              </div>
+              <div>
+                <div class="prod-price">$4 200</div>
+                <button class="btn btn-primary btn-sm add-prod-btn" style="margin-top: 8px; width: 100%;"
+                  data-id="analyzer" data-name="Поточный анализатор молока" data-price="4200" type="button">
+                  + Добавить в комплект
+                </button>
+              </div>
+            </div>
+
+            <div class="prod-card">
+              <div>
+                <h3>Станция промывки CIP-Pro</h3>
+                <p style="font-size: 0.86rem; color: var(--muted); margin-top: 6px;">
+                  Автоматическая дозировка щелочи, кислоты и горячей воды с контролем температуры.
+                </p>
+              </div>
+              <div>
+                <div class="prod-price">$6 500</div>
+                <button class="btn btn-primary btn-sm add-prod-btn" style="margin-top: 8px; width: 100%;"
+                  data-id="cip" data-name="Станция промывки CIP-Pro" data-price="6500" type="button">
+                  + Добавить в комплект
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Ваш комплект</h3>
+            <div id="bundleItems" style="margin-top: 10px;">
+              <p style="color: var(--muted); font-size: 0.9rem;">Комплект пока пуст. Выберите оборудование слева.</p>
+            </div>
+            <div style="margin-top: 16px; padding-top: 14px; border-top: 2px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+              <strong>Итого:</strong>
+              <strong id="bundleTotal" style="font-size: 1.25rem; color: var(--primary);">$0</strong>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 14px;" id="orderBundleBtn" type="button">
+              Оформить запрос на комплект
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Калькулятор окупаемости -->
+    <section id="roi">
+      <div class="container">
+        <div class="section-head">
+          <h2>Калькулятор окупаемости (ROI)</h2>
+          <p>Передвигайте ползунки, чтобы оценить дополнительный доход от роста надоев и снижения ручного труда.</p>
+        </div>
+
+        <div class="card calc-grid">
+          <div>
+            <div class="range-group">
+              <div class="range-top">
+                <span>Количество дойных коров</span>
+                <span id="cowsVal">120 гол.</span>
+              </div>
+              <input type="range" id="cowsRange" min="30" max="600" step="10" value="120" />
+            </div>
+
+            <div class="range-group">
+              <div class="range-top">
+                <span>Средний надой на корову в день</span>
+                <span id="yieldRangeVal">22 л</span>
+              </div>
+              <input type="range" id="yieldRange" min="10" max="45" step="1" value="22" />
+            </div>
+
+            <div class="range-group">
+              <div class="range-top">
+                <span>Цена 1 литра молока</span>
+                <span id="priceRangeVal">$0.55</span>
+              </div>
+              <input type="range" id="priceRange" min="0.25" max="1.20" step="0.05" value="0.55" />
+            </div>
+          </div>
+
+          <div class="roi-result">
+            <span style="font-size: 0.88rem; color: var(--muted);">Расчётный доп. доход в год (при +15% продуктивности)</span>
+            <div class="roi-big" id="roiYearly">$79 790</div>
+            <p style="font-size: 0.92rem; margin-bottom: 16px;">
+              Примерный срок окупаемости: <strong id="roiPayback">1.4 года</strong>
+            </p>
+            <button class="btn btn-primary" style="width: 100%;" id="sendRoiBtn" type="button">
+              Отправить расчёт в заявку
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Частые вопросы</h2>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item open">
+            <button class="faq-q" type="button">
+              <span>Работает ли система при слабом интернете на ферме?</span>
+              <span>−</span>
+            </button>
+            <div class="faq-a">
+              Да. Доильные боксы и локальный контроллер работают автономно, а данные синхронизируются с облаком при появлении связи.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>Как быстро коровы привыкают к роботу?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              Обычно адаптация занимает от 5 до 10 дней благодаря плавному входу, датчикам положения и порционной выдаче корма.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>Можно ли подключить только датчики без покупки робота?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              Да, ошейники MooSense и аналитику стада можно внедрить поэтапно на действующей ферме.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-flex">
+      <div><strong>MooTech</strong> — умные решения для молочного животноводства</div>
+      <div id="footerStatus">Статус всех систем: Норма</div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно заявки -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h3>Заявка в MooTech</h3>
+        <button class="lang-btn" id="closeModalBtn" type="button">✕</button>
+      </div>
+      <form id="demoForm">
+        <div class="form-field">
+          <label for="clientName">Ваше имя</label>
+          <input type="text" id="clientName" required placeholder="Например, Бекмырза" />
+        </div>
+        <div class="form-field">
+          <label for="clientPhone">Телефон или Telegram</label>
+          <input type="text" id="clientPhone" required placeholder="+996 ... или @username" />
+        </div>
+        <div class="form-field">
+          <label for="clientNote">Комментарий / выбранный комплект</label>
+          <textarea id="clientNote" rows="3" placeholder="Укажите размер стада или интересующие модули..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить заявку</button>
+      </form>
+      <div id="formSuccess" style="display: none; margin-top: 14px; padding: 12px; border-radius: 10px; background: var(--primary-soft); color: var(--primary-hover); font-weight: 600;">
+        ✓ Заявка принята! Менеджер MooTech свяжется с вами в ближайшее время.
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
